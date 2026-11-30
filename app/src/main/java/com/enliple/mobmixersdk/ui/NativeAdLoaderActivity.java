@@ -56,7 +56,11 @@ public class NativeAdLoaderActivity extends BaseActivity<ActivityNativeAdLoaderB
 
     @Override
     protected void initData() {
-
+        // 메인 화면에서 Unit ID 를 넘겨준 경우(쉼표로 여러 개 가능) 그 값으로 교체한다.
+        String fromIntent = getIntent() == null ? null : getIntent().getStringExtra(EXTRA_UNIT_ID);
+        if (fromIntent != null && !fromIntent.trim().isEmpty()) {
+            adUnitIDs = fromIntent.trim().split(",");
+        }
     }
 
     @Override

@@ -3,6 +3,7 @@ package com.enliple.mobmixersdk.ui;
 import android.view.View;
 import android.widget.Toast;
 
+import com.enliple.mobmixersdk.utils.UnitIdPicker;
 import com.enliple.mobmixersdk.utils.Utils;
 import com.mobwith.manager.LogPrint;
 import com.mobwith.sdk.MobwithRewardVideoDialog;
@@ -13,6 +14,7 @@ import com.mobwith.sdk.databinding.ActivityRewardAdBinding;
 public class RewardAdActivity extends BaseActivity<ActivityRewardAdBinding> {
 
     private MobwithRewardVideoDialog rewardVideoDialog;
+    private UnitIdPicker unitIdPicker;
 
     @Override
     protected int getLayoutResId() {
@@ -21,6 +23,8 @@ public class RewardAdActivity extends BaseActivity<ActivityRewardAdBinding> {
 
     @Override
     protected void initView() {
+        unitIdPicker = setupUnitIdInput(binding.etUnitId, TestFeature.KEY_REWARD, "");
+
         binding.toolbar.setNavigationOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -104,7 +108,7 @@ public class RewardAdActivity extends BaseActivity<ActivityRewardAdBinding> {
 
     private void loadAd(){
 //        binding.btnLoad.setEnabled(false);
-        rewardVideoDialog.setUnitId(binding.etUnitId.getText().toString());
+        rewardVideoDialog.setUnitId(unitIdPicker.commit());
         rewardVideoDialog.load();
     }
 }

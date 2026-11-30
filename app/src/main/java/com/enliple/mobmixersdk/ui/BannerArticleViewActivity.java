@@ -2,6 +2,7 @@ package com.enliple.mobmixersdk.ui;
 
 import android.view.View;
 
+import com.enliple.mobmixersdk.utils.UnitIdPicker;
 import com.enliple.mobmixersdk.utils.Utils;
 import com.mobwith.sdk.MobwithBannerWithArticleView;
 import com.mobwith.sdk.R;
@@ -13,6 +14,8 @@ import com.mobwith.sdk.models.MobwithAdCategoryModel;
 public class BannerArticleViewActivity extends BaseActivity<ActivityBannerArticleViewBinding> {
 
     private MobwithBannerWithArticleView adBannerView;
+    private UnitIdPicker unitIdPicker;
+
     @Override
     protected int getLayoutResId() {
         return R.layout.activity_banner_article_view;
@@ -20,6 +23,8 @@ public class BannerArticleViewActivity extends BaseActivity<ActivityBannerArticl
 
     @Override
     protected void initView() {
+        unitIdPicker = setupUnitIdInput(binding.etUnitId, TestFeature.KEY_ARTICLE_BANNER, "");
+
         binding.toolbar.setNavigationOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -53,7 +58,7 @@ public class BannerArticleViewActivity extends BaseActivity<ActivityBannerArticl
     private void loadAd(){
         binding.btnNext.setEnabled(false);
         adBannerView = new MobwithBannerWithArticleView(this);
-        adBannerView.setBannerUnitId(binding.etUnitId.getText().toString());
+        adBannerView.setBannerUnitId(unitIdPicker.commit());
         adBannerView.setMobwithAdCategoryModel(new MobwithAdCategoryModel("","A0001","B0001","C0001"));
         adBannerView.setAdListener(new iBannerWithArticleCallback() {
             @Override

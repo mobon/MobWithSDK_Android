@@ -5,6 +5,7 @@ import android.os.Looper;
 import android.view.View;
 import android.widget.Toast;
 
+import com.enliple.mobmixersdk.utils.UnitIdPicker;
 import com.enliple.mobmixersdk.utils.Utils;
 import com.mobwith.manager.LogPrint;
 import com.mobwith.manager.nativeadview.NativeAdViewItemModel;
@@ -17,6 +18,7 @@ import com.mobwith.sdk.models.MobwithAdCategoryModel;
 public class NativeAdActivity extends BaseActivity<ActivityNativeAdBinding> {
 
     private MobwithNativeAdView nativeAdView;
+    private UnitIdPicker unitIdPicker;
 
     @Override
     protected int getLayoutResId() {
@@ -25,10 +27,56 @@ public class NativeAdActivity extends BaseActivity<ActivityNativeAdBinding> {
 
     @Override
     protected void initData() {
+        //        nativeAdView = new MobwithNativeAdView(this,
+//                binding.etUnitId.getText().toString(),
+//                binding.bannerContainer,
+//                R.layout.example_native_ad_view,
+//                R.id.mediaContainerView,
+//                R.id.imageViewAD,
+//                R.id.imageViewLogo,
+//                R.id.textViewTitle,
+//                R.id.textViewDesc,
+//                R.id.buttonGo,
+//                R.id.infoViewLayout,
+//                R.id.imageViewInfo
+//        );
+
+        //서브 레이아웃 기능
+        nativeAdView = new MobwithNativeAdView(this,
+                resolveUnitId(TestFeature.KEY_NATIVE, ""),
+                binding.bannerContainer,
+                new NativeAdViewItemModel(
+                        R.layout.custom_native_ad_view,
+                        R.id.mediaContainerView,
+                        R.id.imageViewAD,
+                        R.id.imageViewLogo,
+                        R.id.textViewTitle,
+                        R.id.textViewDesc,
+                        R.id.buttonGo,
+                        R.id.infoViewLayout,
+                        R.id.imageViewInfo
+                ),
+                new NativeAdViewItemModel(
+                        R.layout.custom_native_ad_view_2,
+                        R.id.mediaContainerView,
+                        R.id.imageViewAD,
+                        R.id.imageViewLogo,
+                        R.id.textViewTitle,
+                        R.id.textViewDesc,
+                        R.id.buttonGo,
+                        R.id.infoViewLayout,
+                        R.id.imageViewInfo
+                )
+
+        );
+//                .setUseHouseBanner(true);
+
     }
 
     @Override
     protected void initView() {
+        unitIdPicker = setupUnitIdInput(binding.etUnitId, TestFeature.KEY_NATIVE, "");
+
         binding.toolbar.setNavigationOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -57,48 +105,9 @@ public class NativeAdActivity extends BaseActivity<ActivityNativeAdBinding> {
     private void loadAd() {
         binding.btnAction.setEnabled(false);
 
-//        nativeAdView = new MobwithNativeAdView(this,
-//                binding.etUnitId.getText().toString(),
-//                binding.bannerContainer,
-//                R.layout.example_native_ad_view,
-//                R.id.mediaContainerView,
-//                R.id.imageViewAD,
-//                R.id.imageViewLogo,
-//                R.id.textViewTitle,
-//                R.id.textViewDesc,
-//                R.id.buttonGo,
-//                R.id.infoViewLayout,
-//                R.id.imageViewInfo
-//        );
-
-        //서브 레이아웃 기능
-        nativeAdView = new MobwithNativeAdView(this,
-                binding.etUnitId.getText().toString(),
-                binding.bannerContainer,
-                new NativeAdViewItemModel(
-                        R.layout.custom_native_ad_view,
-                        R.id.mediaContainerView,
-                        R.id.imageViewAD,
-                        R.id.imageViewLogo,
-                        R.id.textViewTitle,
-                        R.id.textViewDesc,
-                        R.id.buttonGo,
-                        R.id.infoViewLayout,
-                        R.id.imageViewInfo
-                ),
-                new NativeAdViewItemModel(
-                        R.layout.custom_native_ad_view_2,
-                        R.id.mediaContainerView,
-                        R.id.imageViewAD,
-                        R.id.imageViewLogo,
-                        R.id.textViewTitle,
-                        R.id.textViewDesc,
-                        R.id.buttonGo,
-                        R.id.infoViewLayout,
-                        R.id.imageViewInfo
-                )
-
-        );
+        if (nativeAdView != null){
+            nativeAdView.destroy();
+        }
 
         nativeAdView.setMobwithAdCategoryModel(new MobwithAdCategoryModel("", "", "", ""));
         nativeAdView.setAdListener(new iBannerCallback() {
@@ -110,6 +119,7 @@ public class NativeAdActivity extends BaseActivity<ActivityNativeAdBinding> {
                         if (result) {
                             binding.btnAction.setEnabled(true);
                             Toast.makeText(NativeAdActivity.this, "광고 로드 성공", Toast.LENGTH_SHORT).show();
+//                            LogPrint.d("nativeAdView.getMediationAdapter(); : " + nativeAdView.getMediationAdapter());
                         } else {
                             Toast.makeText(NativeAdActivity.this, "광고 로드 실패 : " + errorStr, Toast.LENGTH_SHORT).show();
                         }
@@ -124,7 +134,8 @@ public class NativeAdActivity extends BaseActivity<ActivityNativeAdBinding> {
             }
         });
 
-        nativeAdView.setUnitId(binding.etUnitId.getText().toString());
+        nativeAdView.setUnitId(unitIdPicker.commit());
+//        nativeAdView.setUseHouseBanner(true);
         nativeAdView.loadAd();
     }
 

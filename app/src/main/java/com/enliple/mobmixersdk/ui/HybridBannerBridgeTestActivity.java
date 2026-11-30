@@ -2,12 +2,15 @@ package com.enliple.mobmixersdk.ui;
 
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 
 import com.mobwith.sdk.HybridBannerBridge;
 import com.mobwith.sdk.R;
 import com.mobwith.sdk.databinding.ActivityHybridBannerBridgeTestBinding;
+
+import java.util.Map;
 
 public class HybridBannerBridgeTestActivity extends BaseActivity<ActivityHybridBannerBridgeTestBinding> {
 
@@ -19,6 +22,7 @@ public class HybridBannerBridgeTestActivity extends BaseActivity<ActivityHybridB
     @Override
     protected void initView() {
         HybridBannerBridge hybridBannerBridge = HybridBannerBridge.attach(this, binding.webView);
+        hybridBannerBridge.setUserKey("mobwith");
         hybridBannerBridge.setOnAdListener(new HybridBannerBridge.OnAdListener() {
             @Override
             public void onAdLoaded() {
@@ -31,6 +35,11 @@ public class HybridBannerBridgeTestActivity extends BaseActivity<ActivityHybridB
             @Override
             public void onAdClicked(@NonNull String url) {
 
+            }
+
+            @Override
+            public void onInAppLanding(Map<String, String> map) {
+                Toast.makeText(HybridBannerBridgeTestActivity.this, "인앱 랜딩 : " + map, Toast.LENGTH_SHORT).show();
             }
         });
 

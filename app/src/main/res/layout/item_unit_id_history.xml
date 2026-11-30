@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?android:attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:minHeight="48dp"
+    android:orientation="horizontal"
+    android:paddingStart="14dp"
+    android:paddingLeft="14dp"
+    android:paddingEnd="4dp"
+    android:paddingRight="4dp">
+
+    <TextView
+        android:id="@+id/tvHistoryOrder"
+        android:layout_width="36dp"
+        android:layout_height="wrap_content"
+        android:textColor="@color/mw_text_hint"
+        android:textSize="11sp"
+        tools:text="최근" />
+
+    <TextView
+        android:id="@+id/tvHistoryUnitId"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:singleLine="true"
+        android:textColor="@color/mw_text_primary"
+        android:textSize="16sp" />
+
+    <ImageButton
+        android:id="@+id/btnHistoryRemove"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="?android:attr/selectableItemBackground"
+        android:contentDescription="기록 삭제"
+        android:focusable="false"
+        android:focusableInTouchMode="false"
+        android:padding="10dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_clear" />
+
+</LinearLayout>

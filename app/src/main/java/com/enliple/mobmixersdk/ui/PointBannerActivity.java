@@ -2,6 +2,7 @@ package com.enliple.mobmixersdk.ui;
 
 import android.view.View;
 
+import com.enliple.mobmixersdk.utils.UnitIdPicker;
 import com.enliple.mobmixersdk.utils.Utils;
 import com.mobwith.manager.LogPrint;
 import com.mobwith.sdk.MobwithMultiPointBannerView;
@@ -23,7 +24,13 @@ public class PointBannerActivity extends BaseActivity<ActivityPointBannerBinding
      *
      */
 
+    /** 포인트 배너는 여러 Unit ID 를 쉼표로 묶어서 사용한다. */
+    private static final String DEFAULT_UNIT_IDS =
+            "10887119,10887120,10887121,10887122,10887123";
+
     private MobwithMultiPointBannerView pointBannerView;
+    private UnitIdPicker unitIdPicker;
+
     @Override
     protected int getLayoutResId() {
         return R.layout.activity_point_banner;
@@ -31,6 +38,8 @@ public class PointBannerActivity extends BaseActivity<ActivityPointBannerBinding
 
     @Override
     protected void initView() {
+        unitIdPicker = setupUnitIdInput(binding.etUnitId, TestFeature.KEY_POINT_BANNER, DEFAULT_UNIT_IDS);
+
         binding.toolbar.setNavigationOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -71,7 +80,7 @@ public class PointBannerActivity extends BaseActivity<ActivityPointBannerBinding
     private void loadAd(){
         binding.btnLoad.setEnabled(false);
 
-        String[] unitIds = binding.etUnitId.getText().toString().split(",");
+        String[] unitIds = unitIdPicker.commit().split(",");
 
         pointBannerView = new MobwithMultiPointBannerView(this);
         pointBannerView.setBannerUnitIds(unitIds);

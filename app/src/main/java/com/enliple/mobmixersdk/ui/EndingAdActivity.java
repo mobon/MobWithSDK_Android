@@ -9,6 +9,7 @@ import android.widget.Toast;
 import androidx.annotation.Nullable;
 
 import com.enliple.mobmixersdk.utils.LogUtil;
+import com.enliple.mobmixersdk.utils.UnitIdPicker;
 import com.enliple.mobmixersdk.utils.Utils;
 import com.mobwith.sdk.EndingDialog;
 import com.mobwith.sdk.Key;
@@ -20,6 +21,7 @@ import com.mobwith.sdk.databinding.ActivityEndingAdBinding;
 public class EndingAdActivity extends BaseActivity<ActivityEndingAdBinding>{
 
     private EndingDialog endingDialog;
+    private UnitIdPicker unitIdPicker;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -84,6 +86,8 @@ public class EndingAdActivity extends BaseActivity<ActivityEndingAdBinding>{
     protected void initView() {
         binding.btnShow.setEnabled(false);
 
+        unitIdPicker = setupUnitIdInput(binding.etUnitId, TestFeature.KEY_ENDING, "");
+
         binding.toolbar.setNavigationOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -119,7 +123,7 @@ public class EndingAdActivity extends BaseActivity<ActivityEndingAdBinding>{
     private void loadAd(){
         binding.btnLoad.setEnabled(false);
         binding.btnShow.setEnabled(false);
-        endingDialog.setUnitId(binding.etUnitId.getText().toString());
+        endingDialog.setUnitId(unitIdPicker.commit());
         endingDialog.build();
         endingDialog.load();
     }

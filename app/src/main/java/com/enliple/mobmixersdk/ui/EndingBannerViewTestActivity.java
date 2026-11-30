@@ -15,10 +15,13 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 
+import com.enliple.mobmixersdk.utils.UnitIdPicker;
 import com.mobwith.manager.LogPrint;
 import com.mobwith.sdk.EndingBannerView;
 import com.mobwith.sdk.R;
 import com.mobwith.sdk.callback.iBannerCallback;
+
+import java.util.Map;
 
 public class EndingBannerViewTestActivity extends BaseActivity {
 
@@ -27,6 +30,7 @@ public class EndingBannerViewTestActivity extends BaseActivity {
     private Button buttonLoadAD;
     private Button buttonExit;
     private EditText editTextAdUnitID;
+    private UnitIdPicker unitIdPicker;
 
     private EndingBannerDialog bannerDialog;
 
@@ -41,6 +45,12 @@ public class EndingBannerViewTestActivity extends BaseActivity {
         buttonLoadAD = findViewById(R.id.buttonLoadAD);
         buttonExit = findViewById(R.id.buttonExit);
 
+        unitIdPicker = setupUnitIdInput(editTextAdUnitID, TestFeature.KEY_ENDING_BANNER, DEFAULT_UNIT_ID);
+
+        if (getToolbarView() != null) {
+            getToolbarView().setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
+        }
+
         buttonLoadAD.setOnClickListener(v -> loadAdWith());
         buttonExit.setOnClickListener(v -> finish());
     }
@@ -53,10 +63,7 @@ public class EndingBannerViewTestActivity extends BaseActivity {
     private void loadAdWith() {
         hideKeyboard();
 
-        String input = editTextAdUnitID.getText().toString().trim();
-        String unitId = input.isEmpty() ? DEFAULT_UNIT_ID : input;
-
-        showBannerDialog(unitId);
+        showBannerDialog(unitIdPicker.commit());
     }
 
     private void showBannerDialog(String unitId) {
@@ -220,6 +227,11 @@ public class EndingBannerViewTestActivity extends BaseActivity {
                     // 광고 뷰 자체 클릭 → 다이얼로그 닫기
                     dismiss();
                     if (mActionListener != null) mActionListener.onViewMore();
+                }
+
+                @Override
+                public void onInAppLanding(Map<String, String> map) {
+                    Toast.makeText(getContext(), "인앱 랜딩 : " + map, Toast.LENGTH_SHORT).show();
                 }
             });
 

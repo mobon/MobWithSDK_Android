@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/bg_feature_row"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="14dp"
+    android:paddingLeft="14dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="8dp"
+    android:paddingRight="8dp"
+    android:paddingBottom="12dp">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvFeatureTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/mw_text_primary"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                tools:text="배너 광고" />
+
+            <TextView
+                android:id="@+id/tvFeatureApi"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_marginLeft="6dp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:singleLine="true"
+                android:textColor="@color/mw_text_hint"
+                android:textSize="11sp"
+                tools:text="MobwithBannerView" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvFeatureDesc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:textColor="@color/mw_text_secondary"
+            android:textSize="12sp"
+            tools:text="320x50 · 320x100 · 300x250" />
+
+        <TextView
+            android:id="@+id/tvFeatureUnitId"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_unit_id_tag"
+            android:paddingStart="7dp"
+            android:paddingLeft="7dp"
+            android:paddingTop="3dp"
+            android:paddingEnd="7dp"
+            android:paddingRight="7dp"
+            android:paddingBottom="3dp"
+            android:textColor="@color/mw_text_secondary"
+            android:textSize="11sp"
+            tools:text="Unit ID 10884457" />
+
+    </LinearLayout>
+
+    <ImageView
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginStart="6dp"
+        android:layout_marginLeft="6dp"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_chevron_right" />
+
+</LinearLayout>

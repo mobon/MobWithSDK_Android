@@ -10,7 +10,7 @@
     <FrameLayout
         android:id="@+id/mediaContainerView"
         android:layout_width="300dp"
-        android:layout_height="220dp"
+        android:layout_height="250dp"
         android:background="#ff00ff00"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintLeft_toLeftOf="parent"

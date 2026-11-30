@@ -8,6 +8,7 @@ import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 
+import com.enliple.mobmixersdk.utils.UnitIdPicker;
 import com.mobwith.manager.nativeadview.NativeAdViewItemModel;
 import com.mobwith.sdk.MobwithFrameBannerView;
 import com.mobwith.sdk.R;
@@ -17,7 +18,11 @@ import com.mobwith.sdk.models.MobwithAdCategoryModel;
 import com.mobwith.sdk.utils.MainThreadHandler;
 
 public class SmartFrameAdActivity extends BaseActivity<ActivityFrameAdBinding> {
-    private String mUnitId = "10892178";
+
+    private static final String DEFAULT_UNIT_ID = "10892178";
+
+    private String mUnitId = DEFAULT_UNIT_ID;
+    private UnitIdPicker unitIdPicker;
 
     @Override
     protected int getLayoutResId() {
@@ -27,6 +32,8 @@ public class SmartFrameAdActivity extends BaseActivity<ActivityFrameAdBinding> {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        mUnitId = resolveUnitId(TestFeature.KEY_SMART_FRAME, DEFAULT_UNIT_ID);
 
         MobwithFrameBannerView bannerView = new MobwithFrameBannerView(this,
                 mUnitId,
@@ -99,9 +106,12 @@ public class SmartFrameAdActivity extends BaseActivity<ActivityFrameAdBinding> {
             }
         });
 
+        unitIdPicker = setupUnitIdInput(binding.editTextBannerUnitID, TestFeature.KEY_SMART_FRAME, DEFAULT_UNIT_ID);
+
         binding.buttonLoadAD.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                mUnitId = unitIdPicker.commit();
                 bannerView.setUnitID(mUnitId);
                 bannerView.setMobwithAdCategoryModel(new MobwithAdCategoryModel("업체코드","대분류","중분류","소분류"));
                 bannerView.loadAd();

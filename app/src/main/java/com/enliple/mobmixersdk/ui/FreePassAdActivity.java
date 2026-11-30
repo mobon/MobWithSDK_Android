@@ -10,6 +10,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.ContextCompat;
 
 import com.enliple.mobmixersdk.utils.LogUtil;
+import com.enliple.mobmixersdk.utils.UnitIdPicker;
 import com.enliple.mobmixersdk.utils.Utils;
 import com.mobwith.manager.SpManager;
 import com.mobwith.sdk.MobwithFreePassAdView;
@@ -27,6 +28,7 @@ import java.util.TimeZone;
 public class FreePassAdActivity extends BaseActivity<ActivityFreePassAdBinding>{
 
     private MobwithFreePassAdView freePassAdView;
+    private UnitIdPicker unitIdPicker;
 
     final String[] frames = new String[]{"기본", "프레임 1", "프레임 2", "프레임 3", "프레임 4", "프레임 5", "프레임 6", "프레임 7", "프레임 8", "프레임 9", "프레임 10"};
     int clickedItemId = 0;
@@ -44,6 +46,8 @@ public class FreePassAdActivity extends BaseActivity<ActivityFreePassAdBinding>{
 
     @Override
     protected void initView() {
+        unitIdPicker = setupUnitIdInput(binding.etUnitId, TestFeature.KEY_FREE_PASS, "");
+
         binding.toolbar.setNavigationOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -96,7 +100,7 @@ public class FreePassAdActivity extends BaseActivity<ActivityFreePassAdBinding>{
             freePassAdView = new MobwithFreePassAdView(this);
             freePassAdView.setMcName("후후");
             freePassAdView.setMobwithAdCategoryModel(new MobwithAdCategoryModel("","A0001","B0001","C0001"));
-            freePassAdView.setBannerUnitId(binding.etUnitId.getText().toString());
+            freePassAdView.setBannerUnitId(unitIdPicker.commit());
 //            freePassAdView.setFrame(normalViewType, productViewType);
             freePassAdView.setAdListener(new iFreePassBannerCallback() {
                 @Override

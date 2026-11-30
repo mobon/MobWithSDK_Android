@@ -6,6 +6,7 @@ import android.view.View;
 import androidx.annotation.Nullable;
 
 import com.enliple.mobmixersdk.utils.LogUtil;
+import com.enliple.mobmixersdk.utils.UnitIdPicker;
 import com.enliple.mobmixersdk.utils.Utils;
 import com.mobwith.MobwithSDK;
 import com.mobwith.manager.LogPrint;
@@ -15,10 +16,14 @@ import com.mobwith.sdk.models.MobwithAdCategoryModel;
 import com.mobwith.sdk.R;
 import com.mobwith.sdk.databinding.ActivityBannerViewBinding;
 
+import java.util.Map;
+
 public class BannerViewActivity extends BaseActivity<ActivityBannerViewBinding> {
 
+    private static final String DEFAULT_UNIT_ID = "10884457";
+
     private MobwithBannerView adBannerView;
-    private String bannerUnitID = "10884457";
+    private UnitIdPicker unitIdPicker;
 
     @Override
     protected int getLayoutResId() {
@@ -29,7 +34,7 @@ public class BannerViewActivity extends BaseActivity<ActivityBannerViewBinding> 
     protected void initView() {
         binding.btnNext.setEnabled(false);
 
-        binding.etUnitId.setText(bannerUnitID);
+        unitIdPicker = setupUnitIdInput(binding.etUnitId, TestFeature.KEY_BANNER, DEFAULT_UNIT_ID);
 
         binding.toolbar.setNavigationOnClickListener(new View.OnClickListener() {
             @Override
@@ -63,7 +68,7 @@ public class BannerViewActivity extends BaseActivity<ActivityBannerViewBinding> 
     private void setLoadAd(){
         binding.bannerContainer.removeAllViews();
         adBannerView = new MobwithBannerView(this);
-        adBannerView.setBannerUnitId(binding.etUnitId.getText().toString());
+        adBannerView.setBannerUnitId(unitIdPicker.commit());
         adBannerView.setMobwithAdCategoryModel(new MobwithAdCategoryModel("","","",""));
         adBannerView.setUseHouseBanner(binding.radioButtonUseHouseBanner.isChecked());
         /**
@@ -96,6 +101,11 @@ public class BannerViewActivity extends BaseActivity<ActivityBannerViewBinding> 
 
             @Override
             public void onAdClicked() {
+
+            }
+
+            @Override
+            public void onInAppLanding(Map<String, String> map) {
 
             }
         });

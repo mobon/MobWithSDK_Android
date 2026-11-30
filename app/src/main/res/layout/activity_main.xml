@@ -2,10 +2,12 @@
 <layout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
+
     <androidx.constraintlayout.widget.ConstraintLayout
         xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:background="@color/mw_background">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
@@ -15,16 +17,15 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:title="MobWith"
-            app:titleTextColor="@android:color/white">
-
-        </com.google.android.material.appbar.MaterialToolbar>
+            app:title="MobWith SDK TEST"
+            app:titleTextColor="@android:color/white" />
 
         <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
             android:layout_height="0dp"
+            android:clipToPadding="false"
             android:fillViewport="true"
-            android:padding="12dp"
+            android:paddingBottom="24dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -32,164 +33,305 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="16dp"
+                android:paddingLeft="16dp"
+                android:paddingTop="16dp"
+                android:paddingEnd="16dp"
+                android:paddingRight="16dp">
 
-                <Button
-                    android:id="@+id/btnBanner"
+                <!-- ────────── 서버 환경 ────────── -->
+                <LinearLayout
+                    android:id="@+id/layoutServerCard"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="?attr/colorPrimary"
-                    android:textColor="@color/white"
-                    android:textSize="16sp"
-                    android:layout_marginBottom="12dp"
-                    android:text="BANNER">
+                    android:background="@drawable/bg_test_card"
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
-                </Button>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
-                <Button
-                    android:id="@+id/btnArticleBanner"
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="서버 환경"
+                            android:textColor="@color/mw_text_secondary"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvServerChip"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_env_chip_qa"
+                            android:paddingStart="10dp"
+                            android:paddingLeft="10dp"
+                            android:paddingTop="3dp"
+                            android:paddingEnd="10dp"
+                            android:paddingRight="10dp"
+                            android:paddingBottom="3dp"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            tools:text="QA" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvServerName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:textColor="@color/mw_text_primary"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        tools:text="개발 서버 (QA)" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="어느 화면에서든 상단 툴바를 길게 누르면 서버가 전환됩니다."
+                        android:textColor="@color/mw_text_secondary"
+                        android:textSize="12sp" />
+
+                </LinearLayout>
+
+                <!-- ────────── 공통 Unit ID ────────── -->
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="?attr/colorPrimary"
-                    android:textColor="@color/white"
-                    android:textSize="16sp"
-                    android:layout_marginBottom="12dp"
-                    android:text="ARTICLE_BANNER">
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_test_card"
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
-                </Button>
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="공통 Unit ID"
+                        android:textColor="@color/mw_text_secondary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
 
-                <Button
-                    android:id="@+id/btnInterstitial"
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_test_input"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="12dp"
+                        android:paddingLeft="12dp"
+                        android:paddingEnd="4dp"
+                        android:paddingRight="4dp">
+
+                        <EditText
+                            android:id="@+id/etUnitId"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:background="@null"
+                            android:hint="예) 10884457"
+                            android:imeOptions="actionDone"
+                            android:inputType="number"
+                            android:maxLines="1"
+                            android:textColor="@color/mw_text_primary"
+                            android:textColorHint="@color/mw_text_hint"
+                            android:textSize="17sp" />
+
+                        <ImageButton
+                            android:id="@+id/btnClearUnitId"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:background="?android:attr/selectableItemBackground"
+                            android:contentDescription="입력 지우기"
+                            android:padding="10dp"
+                            android:scaleType="centerInside"
+                            android:src="@drawable/ic_clear" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="입력창을 누르면 최근 사용한 Unit ID 목록(최대 5개)이 열립니다. 여기에 값이 있으면 아래 테스트 화면으로 그대로 전달됩니다."
+                        android:textColor="@color/mw_text_secondary"
+                        android:textSize="12sp" />
+
+                </LinearLayout>
+
+                <!-- ────────── SDK 설정 ────────── -->
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="?attr/colorPrimary"
-                    android:textColor="@color/white"
-                    android:textSize="16sp"
-                    android:layout_marginBottom="12dp"
-                    android:text="전면배너">
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_test_card"
+                    android:orientation="vertical"
+                    android:paddingStart="16dp"
+                    android:paddingLeft="16dp"
+                    android:paddingTop="16dp"
+                    android:paddingEnd="16dp"
+                    android:paddingRight="16dp"
+                    android:paddingBottom="8dp">
 
-                </Button>
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="SDK 설정"
+                        android:textColor="@color/mw_text_secondary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
 
-                <Button
-                    android:id="@+id/btnEnding"
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:gravity="center_vertical"
+                        android:minHeight="48dp"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="로그 출력"
+                                android:textColor="@color/mw_text_primary"
+                                android:textSize="15sp" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="setLogPrint()"
+                                android:textColor="@color/mw_text_hint"
+                                android:textSize="11sp" />
+
+                        </LinearLayout>
+
+                        <androidx.appcompat.widget.SwitchCompat
+                            android:id="@+id/switchLogPrint"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/mw_outline" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="48dp"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="배너 전체화면 모드"
+                                android:textColor="@color/mw_text_primary"
+                                android:textSize="15sp" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="setFullScreenMode()"
+                                android:textColor="@color/mw_text_hint"
+                                android:textSize="11sp" />
+
+                        </LinearLayout>
+
+                        <androidx.appcompat.widget.SwitchCompat
+                            android:id="@+id/switchFullScreen"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- ────────── 기능 검색 ────────── -->
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="?attr/colorPrimary"
-                    android:textColor="@color/white"
-                    android:textSize="16sp"
-                    android:layout_marginBottom="12dp"
-                    android:text="엔딩(ENDING)">
+                    android:layout_marginTop="20dp"
+                    android:background="@drawable/bg_test_input"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingLeft="12dp"
+                    android:paddingEnd="12dp"
+                    android:paddingRight="12dp">
 
-                </Button>
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_search" />
 
-                <Button
-                    android:id="@+id/btnNative"
+                    <EditText
+                        android:id="@+id/etSearch"
+                        android:layout_width="0dp"
+                        android:layout_height="46dp"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginLeft="8dp"
+                        android:layout_weight="1"
+                        android:background="@null"
+                        android:hint="기능 검색 (배너, 전면, 리워드…)"
+                        android:imeOptions="actionSearch"
+                        android:inputType="text"
+                        android:maxLines="1"
+                        android:textColor="@color/mw_text_primary"
+                        android:textColorHint="@color/mw_text_hint"
+                        android:textSize="15sp" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/layoutFeatureContainer"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="?attr/colorPrimary"
-                    android:textColor="@color/white"
-                    android:textSize="16sp"
-                    android:layout_marginBottom="12dp"
-                    android:text="NATIVE VIEW">
+                    android:orientation="vertical" />
 
-                </Button>
-
-                <Button
-                    android:id="@+id/btnNativeLoader"
+                <TextView
+                    android:id="@+id/tvEmptyResult"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="?attr/colorPrimary"
-                    android:textColor="@color/white"
-                    android:textSize="16sp"
-                    android:layout_marginBottom="12dp"
-                    android:text="NATIVE LOADER VIEW">
+                    android:layout_marginTop="32dp"
+                    android:gravity="center"
+                    android:text="검색 결과가 없습니다."
+                    android:textColor="@color/mw_text_hint"
+                    android:textSize="14sp"
+                    android:visibility="gone" />
 
-                </Button>
-
-                <Button
-                    android:id="@+id/btnFreePassView"
+                <TextView
+                    android:id="@+id/tvSdkVersion"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="?attr/colorPrimary"
-                    android:textColor="@color/white"
-                    android:textSize="16sp"
-                    android:layout_marginBottom="12dp"
-                    android:text="FREEPASS AD VIEW">
-
-                </Button>
-
-                <Button
-                    android:id="@+id/btnRewardView"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="?attr/colorPrimary"
-                    android:textColor="@color/white"
-                    android:textSize="16sp"
-                    android:layout_marginBottom="12dp"
-                    android:text="REWARD AD VIEW">
-
-                </Button>
-
-                <Button
-                    android:id="@+id/btnPointAd"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="?attr/colorPrimary"
-                    android:textColor="@color/white"
-                    android:textSize="16sp"
-                    android:layout_marginBottom="12dp"
-                    android:text="POINT AD">
-
-                </Button>
-
-                <Button
-                    android:id="@+id/btnSmartFrameAd"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="?attr/colorPrimary"
-                    android:textColor="@color/white"
-                    android:textSize="16sp"
-                    android:layout_marginBottom="12dp"
-                    android:text="SMART FRAME AD">
-
-                </Button>
-
-                <Button
-                    android:id="@+id/btnSplashAd"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="?attr/colorPrimary"
-                    android:textColor="@color/white"
-                    android:textSize="16sp"
-                    android:layout_marginBottom="12dp"
-                    android:text="SPLASH AD">
-
-                </Button>
-
-                <Button
-                    android:id="@+id/btnHybridBridge"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="?attr/colorPrimary"
-                    android:textColor="@color/white"
-                    android:textSize="16sp"
-                    android:layout_marginBottom="12dp"
-                    android:text="HYBRID BRIDGE">
-
-                </Button>
-                <Button
-                    android:id="@+id/btnEndingBannerView"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="?attr/colorPrimary"
-                    android:textColor="@color/white"
-                    android:textSize="16sp"
-                    android:layout_marginBottom="12dp"
-                    android:text="ENDING BANNER VIEW">
-
-                </Button>
-
+                    android:layout_marginTop="24dp"
+                    android:gravity="center"
+                    android:textColor="@color/mw_text_hint"
+                    android:textSize="11sp"
+                    tools:text="MobWith SDK 1.0.116" />
 
             </LinearLayout>
 

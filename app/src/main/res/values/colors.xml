@@ -7,4 +7,19 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- 테스트 앱 공통 팔레트 -->
+    <color name="mw_background">#FFF2F3F7</color>
+    <color name="mw_surface">#FFFFFFFF</color>
+    <color name="mw_surface_pressed">#FFEDEAF7</color>
+    <color name="mw_outline">#FFE1E3EA</color>
+    <color name="mw_text_primary">#FF1A1B1F</color>
+    <color name="mw_text_secondary">#FF6B6F7B</color>
+    <color name="mw_text_hint">#FFA0A4B0</color>
+
+    <!-- 서버 환경 표시 -->
+    <color name="mw_qa">#FFE8630A</color>
+    <color name="mw_qa_surface">#FFFFF3E7</color>
+    <color name="mw_live">#FF1E8E3E</color>
+    <color name="mw_live_surface">#FFE7F5EC</color>
 </resources>

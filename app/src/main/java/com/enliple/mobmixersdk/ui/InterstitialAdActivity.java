@@ -9,6 +9,7 @@ import android.widget.Toast;
 import androidx.annotation.Nullable;
 
 import com.enliple.mobmixersdk.utils.LogUtil;
+import com.enliple.mobmixersdk.utils.UnitIdPicker;
 import com.enliple.mobmixersdk.utils.Utils;
 import com.mobwith.sdk.InterstitialDialog;
 import com.mobwith.sdk.Key;
@@ -20,6 +21,7 @@ import com.mobwith.sdk.databinding.ActivityInterstitialAdBinding;
 public class InterstitialAdActivity extends BaseActivity<ActivityInterstitialAdBinding> {
 
     private InterstitialDialog interstitialDialog;
+    private UnitIdPicker unitIdPicker;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -78,6 +80,8 @@ public class InterstitialAdActivity extends BaseActivity<ActivityInterstitialAdB
     @Override
     protected void initView() {
 
+        unitIdPicker = setupUnitIdInput(binding.etUnitId, TestFeature.KEY_INTERSTITIAL, "");
+
         binding.toolbar.setNavigationOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -111,7 +115,7 @@ public class InterstitialAdActivity extends BaseActivity<ActivityInterstitialAdB
     }
 
     private void loadAd() {
-        interstitialDialog.setUnitId(binding.etUnitId.getText().toString());
+        interstitialDialog.setUnitId(unitIdPicker.commit());
         interstitialDialog.build();
         interstitialDialog.load();
     }
