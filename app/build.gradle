@@ -57,7 +57,7 @@ dependencies {
 //    implementation("com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.6.0")
     implementation 'com.google.android.gms:play-services-ads:23.0.0'
     implementation 'com.google.android.gms:play-services-ads-identifier:17.0.0'
-    implementation 'io.github.mobon:mobwithSDK:1.0.123'
+    implementation 'io.github.mobon:mobwithSDK:1.0.126'
 
     //adop
     implementation 'ad.helper.openbidding:admob-obh:3.25.0'

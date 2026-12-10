@@ -3,12 +3,12 @@ MobWith SDK 를 이용하여 광고를 노출하는 방법을 제공하고 있�
 
 
 ## 최신 버전 및 변경사항
-- 최신버전 : 1.0.123
+- 최신버전 : 1.0.126
 - 변경사항
-  - 네이티브 광고에서 광고 뷰가 그려지지 않았는데 로드 성공으로 처리되던 문제 수정
-  - HybridBannerBridge OOM 버그 수정
-  - HybridBannerBridge 광고 슬롯 탐색 로직 수정
-  - 내부 리소스 최적화로 SDK 라이브러리(AAR) 용량 감소 (5.2MB → 3.3MB)
+  - 광고 ID(ADID) 저장 및 갱신 로직 수정
+  - 구글 광고 초기화 및 로드 로직 수정
+  - 스플래시 광고 onSplashAdFailToReceived 로직 수정
+  - 전면 광고(InterstitialAdActivity)와 리워드 광고(RewardVideoAdActivity) 화면을 세로로 고정
 <br>
 
 ## 개발환경
